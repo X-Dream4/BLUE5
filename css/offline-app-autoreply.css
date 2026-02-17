@@ -1,0 +1,161 @@
+/* 文件: css/offline-app-autoreply.css */
+/* 描述: 此文件已完全重写，以1:1复刻随机信息/笑话页面的美化风格。*/
+
+/* --- 自动回复主页面样式 --- */
+#auto-reply-main-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 复用通用卡片样式，无需额外定义，由 offline-app-common.css 提供 */
+/* .offline-feature-card { ... } */
+
+/* 复用通用摘要卡片样式 */
+#auto-reply-main-content .summary-card {
+    background: var(--capsule-bg);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+#auto-reply-main-content .summary-card .count {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--light-blue-text);
+}
+
+#auto-reply-main-content .summary-card .label {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+#auto-reply-main-content .card-actions .btn {
+    margin-top: 0;
+}
+
+
+/* --- 自动回复编辑器(回复库)页面样式 --- */
+#auto-reply-editor-content {
+    padding: 15px;
+    overflow-y: auto;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* 分类卡片之间的间距 */
+}
+
+/* 复用 info-category-group, info-category-title, info-category-content 样式 */
+/* 这些 class 已在 JS 中设置，它们的样式由 offline-app-randominfo.css 定义并全局可用 */
+/* 为了确保独立性，这里我们直接从 randominfo.css 复制过来 */
+
+/* 【美化】分类组作为卡片容器，样式与随机信息页一致 */
+#auto-reply-editor-content .info-category-group {
+    border-radius: 20px;
+    background: var(--capsule-bg);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* 标题和内容之间的间距 */
+}
+
+/* 【美化】分类标题样式 */
+#auto-reply-editor-content .info-category-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--light-blue-text);
+}
+
+/* 【美化】内容区域 */
+#auto-reply-editor-content .info-category-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* 条目之间的间距 */
+}
+
+
+/* 【美化】单个规则条目的样式，使其看起来像一个气泡/列表项 */
+.auto-reply-editor-item {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auto-reply-editor-item .form-group {
+    margin: 0;
+}
+
+.auto-reply-editor-item label {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* 【美化】输入框和文本域使用更柔和的样式 */
+.auto-reply-editor-item input[type="text"],
+.auto-reply-editor-item textarea {
+    width: 100%;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: #333;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-sizing: border-box; /* 确保 padding 不会撑大宽度 */
+}
+
+.auto-reply-editor-item textarea {
+    resize: vertical;
+    min-height: 50px;
+}
+
+/* 【美化】删除按钮样式，与随机信息页一致 */
+.delete-auto-reply-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--light-blue-text);
+    opacity: 0.7;
+    font-size: 1.5rem;
+    line-height: 26px; /* 微调使 "×" 居中 */
+    text-align: center;
+    cursor: pointer;
+    font-weight: 300;
+}
+.delete-auto-reply-btn:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* 底部操作按钮容器，与随机信息页一致 */
+.editor-actions {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--light-blue-bg); /* 与页面背景色一致 */
+    position: sticky;
+    bottom: 0;
+    margin: 0 -15px -15px; /* 填充水平空间并对齐内容区域底部 */
+}
+
+.empty-list-info {
+    text-align: center;
+    padding: 40px 20px;
+    opacity: 0.7;
+}
+

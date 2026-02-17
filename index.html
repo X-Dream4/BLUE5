@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BlueCoze</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/homescreen.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/special-messages.css"> 
+    <link rel="stylesheet" href="css/offline-app-common.css">
+    <link rel="stylesheet" href="css/offline-app-autoreply.css">
+    <link rel="stylesheet" href="css/offline-app-randominfo.css">
+    <link rel="stylesheet" href="css/offline-app-jokes.css">
+    <link rel="stylesheet" href="css/offline-app-quotes.css">
+    <link rel="stylesheet" href="css/reminder-app.css">
+    <style id="dynamic-chat-styles"></style>
+    <style id="dynamic-offline-chat-styles"></style>
+    <style id="dynamic-theme-styles"></style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 主屏幕 (ID: main-screen) -->
+    <div class="container" id="main-screen"><header class="top-bar"><div class="time-section"><div id="current-time">--:--</div></div><div class="info-section"><div class="upper-info"><span class="separator">|</span><span id="temperature">18°C</span></div><div id="current-date">----年--月--日 星期-</div></div></header><main class="main-content"><div class="upper-section"> <div class="left-panel"><div class="memo-widget memo-bubble"><textarea class="memo-input" placeholder="灵感记录..."></textarea></div></div><div class="right-panel"><div class="app-grid"><a id="chat-app-icon" class="app-icon"><img id="img-icon-chat" src="https://placehold.co/130x130/ffffff/89b0d6?text=Coze" alt="Coze App"><span>Coze</span></a><a id="reminder-app-icon" class="app-icon"><img id="img-icon-reminder" src="https://placehold.co/130x130/ffffff/89b0d6?text=Reminder" alt="Reminder App"><span>Reminder</span></a><a id="offline-app-icon" class="app-icon"><img id="img-icon-offline" src="https://placehold.co/130x130/ffffff/89b0d6?text=Offline" alt="Offline App"><span>Offline</span></a><a class="app-icon"><img id="img-icon-notes" src="https://placehold.co/130x130/ffffff/89b0d6?text=Notes" alt="Notes App"><span>Notes</span></a></div></div></div><div class="bottom-section"><div class="left-panel"><div class="app-grid"><a class="app-icon"><img id="img-icon-weather" src="https://placehold.co/130x130/ffffff/89b0d6?text=Weather" alt="Weather App"><span>Weather</span></a><a class="app-icon"><img id="img-icon-photos" src="https://placehold.co/130x130/ffffff/89b0d6?text=Photos" alt="Photos App"><span>Photos</span></a><a class="app-icon"><img id="img-icon-maps" src="https://placehold.co/130x130/ffffff/89b0d6?text=Maps" alt="Maps App"><span>Maps</span></a><a id="settings-app-icon" class="app-icon"><img id="img-icon-settings" src="https://placehold.co/130x130/ffffff/89b0d6?text=Settings" alt="Settings App"><span>Settings</span></a></div></div><div class="right-panel"><div id="image-widget-container" class="image-widget"><input type="file" id="image-upload-input" accept="image/*"><img id="image-preview" src="https://placehold.co/300x300/bad7f2/ffffff?text=Click+to+Upload" alt="图片预览"></div></div></div></main></div>
+
+    <!-- 设置页面 (ID: settings-screen) -->
+    <div class="settings-page hidden" id="settings-screen"><header class="settings-header"><button class="back-btn" id="back-to-main-btn-from-settings">‹ 返回</button><h1>设置</h1></header><ul class="settings-list"><li id="api-settings-option">API 设置</li><li id="beautification-option">屏幕美化</li><li id="io-option">导入 / 导出</li><li id="memory-analysis-option">内存分析</li></ul></div>
+
+    <!-- 屏幕美化页面 -->
+    <div class="app-screen hidden" id="beautification-screen"><header class="header"><button class="back-btn" id="beautification-back-btn">‹ 设置</button><h1 class="title">屏幕美化</h1></header><div class="content" id="beautification-form-container"></div></div>
+    
+    <!-- 内存分析页面 -->
+    <div class="app-screen hidden" id="memory-analysis-screen"><header class="header"><button class="back-btn" id="memory-analysis-back-btn">‹ 设置</button><h1 class="title">内存分析</h1></header><div class="content" id="memory-analysis-content"></div></div>
+
+    <!-- API 设置模态框 -->  
+    <div class="modal-overlay hidden" id="modal-overlay"></div><div class="api-settings-modal hidden" id="api-settings-modal"><header class="settings-header"><button class="back-btn" id="close-modal-btn">‹ 返回</button><h1>API 设置</h1></header><form id="api-form" class="api-form" onsubmit="return false;"><div class="form-group"><label for="api-url">API 地址</label><input type="url" id="api-url" placeholder="例如: https://api.openai.com" required></div><div class="form-group"><label for="api-key">密钥</label><input type="password" id="api-key" placeholder="sk-..." required></div><div class="form-group"><label for="model-select">选择模型</label><div class="model-group"><select id="model-select" required><option value="">请先拉取模型列表</option></select><button id="fetch-models-btn" type="button">拉取</button></div></div><button id="save-api-settings-btn" type="submit" class="btn btn-save">保存设置</button></form></div>
+
+    <!-- 导入导出页面 (ID: io-screen) -->
+    <div class="app-screen hidden" id="io-screen"><header class="header"><button class="back-btn" id="io-back-btn">‹ 设置</button><h1 class="title">导入 / 导出</h1></header><div class="content"><div class="io-container"><input type="file" id="import-file-input" class="hidden" accept=".json"><div class="setting-section"><h3>全量备份与恢复</h3><p class="setting-description">用于完整迁移或恢复所有数据。导入会覆盖现有全部内容。</p><div class="io-button" id="export-all-data-btn">导出全部数据</div><div class="io-button" id="import-all-data-btn">导入全量备份文件</div></div><div class="setting-section"><h3>模块化导入与导出</h3><p class="setting-description">可以独立备份或分享特定模块的数据。导入时会智能合并或提示覆盖。</p><div class="io-group"><div class="io-label">API 设置</div><div class="io-buttons"><button class="io-btn-small" id="export-api-btn">导出</button><button class="io-btn-small" id="import-api-btn">导入</button></div></div><div class="io-group"><div class="io-label">屏幕美化</div><div class="io-buttons"><button class="io-btn-small" id="export-beautification-btn">导出</button><button class="io-btn-small" id="import-beautification-btn">导入</button></div></div><div class="io-group"><div class="io-label">Reminder App 数据</div><div class="io-buttons"><button class="io-btn-small" id="export-reminder-btn">导出</button><button class="io-btn-small" id="import-reminder-btn">导入</button></div></div><div class="io-group"><div class="io-label">Offline App 数据</div><div class="io-buttons"><button class="io-btn-small" id="export-offline-btn">导出</button><button class="io-btn-small" id="import-offline-btn">导入</button></div></div></div><div class="setting-section"><h3>Coze App 角色数据</h3><p class="setting-description">如果刚创建了新角色，请刷新页面以在列表中看到。你可以导出所有角色，或选择一个特定角色导出。</p><div class="form-group"><label for="export-char-select">选择要导出的角色</label><select id="export-char-select" class="themed-input"></select></div><div class="io-button" id="export-character-btn">导出所选角色数据</div><div class="io-button" id="import-character-btn">导入角色数据文件</div></div></div></div></div>
+
+    <!-- Coze App 页面 -->
+    <div class="app-screen hidden" id="chat-list-screen"><header class="header"><button class="back-btn" id="chat-list-back-btn">‹ 返回</button><h1 class="title">Coze</h1><button class="action-btn" id="new-character-btn">+</button></header><div class="chat-list" id="chat-list-container"></div></div>
+    <div class="app-screen hidden" id="chat-interface-screen">
+        <header class="header" id="chat-interface-header">
+            <button class="back-btn" id="chat-interface-back-btn">‹</button>
+            <h1 class="title" id="chat-character-name">角色名</h1>
+            <div class="header-actions hidden" id="multi-select-actions">
+                <button class="header-text-btn" id="multi-select-cancel-btn">取消</button>
+            </div>
+        </header>
+        <div class="messages-container" id="messages-container"></div>
+        <div id="typing-indicator" class="hidden">正在输入中...</div>
+        <div class="chat-bottom-container">
+            <div id="quote-reply-bar" class="hidden">
+                <div id="quote-content"></div>
+                <button id="close-quote-btn">×</button>
+            </div>
+            <div id="sticker-panel">
+                <div class="sticker-panel-header">
+                    <input type="search" id="sticker-search-input" class="themed-input" placeholder="搜索表情包...">
+                    <button id="sticker-add-local-btn" class="sticker-add-btn">本地添加</button>
+                    <button id="sticker-add-url-btn" class="sticker-add-btn">URL批量</button>
+                </div>
+                <div id="sticker-grid"></div>
+            </div>
+            <div class="chat-toolbox" id="online-chat-toolbox"></div>
+            <div class="chat-input-area">
+                <button id="toolbox-trigger-bar"></button>
+                <button id="api-reply-btn"><img src="https://img.icons8.com/pastel-glyph/64/3a5f82/robot.png" alt="API Reply"></button>
+                <input type="text" id="chat-message-input" placeholder="输入消息...">
+                <button id="send-message-btn">➤</button>
+            </div>
+            <div class="multi-select-toolbar hidden" id="multi-select-toolbar">
+                <button id="forward-messages-btn" class="toolbar-btn">转发</button>
+                <button id="delete-messages-btn" class="toolbar-btn">删除</button>
+            </div>
+        </div>
+    </div>
+    <div class="app-screen hidden" id="chat-settings-screen"><header class="header"><button class="back-btn" id="chat-settings-back-btn">‹ 返回</button><h1>聊天设置</h1></header><div class="content"><form id="chat-settings-form" onsubmit="return false;"></form></div></div>
+    <div class="app-screen hidden" id="character-settings-screen"><header class="header"><button class="back-btn" id="char-settings-back-btn">‹ 返回</button><h1>角色设置</h1></header><div class="content"><form id="character-form" onsubmit="return false;"></form></div></div>
+    <div class="app-screen hidden" id="user-settings-screen"><header class="header"><button class="back-btn" id="user-settings-back-btn">‹ 返回</button><h1>我的设置</h1></header><div class="content"><form id="user-settings-form" onsubmit="return false;"></form></div></div>
+    <div class="schedule-editor-overlay hidden" id="schedule-editor-overlay"><div class="schedule-editor-modal"><header class="header"><button class="back-btn" id="schedule-editor-close-btn">‹ 完成</button><h1 class="title">编辑日程</h1></header><div class="content" id="schedule-editor-content"></div></div></div>
+
+    <!-- Offline App 页面 -->
+    <div class="app-screen hidden" id="offline-character-list-screen"><header class="header"><button class="back-btn" id="offline-char-list-back-btn">‹ 返回</button><h1 class="title">Offline</h1></header><div class="content" id="offline-character-grid-container"></div></div>
+    <div class="app-screen hidden" id="offline-character-hub-screen"><header class="header"><button class="back-btn" id="offline-hub-back-btn">‹ 角色列表</button><h1 class="title" id="offline-hub-char-name"></h1></header><div class="hub-content"><div class="hub-grid"><div id="hub-btn-1" class="hub-large-btn">自动回复</div><div id="hub-btn-2" class="hub-large-btn">离线语录</div><div id="hub-btn-3" class="hub-large-btn">随机信息</div><div id="hub-btn-4" class="hub-large-btn">笑话合集</div></div><div id="hub-btn-5" class="hub-center-btn">IN</div></div></div>
+    <div class="app-screen hidden" id="offline-feature-1-screen"><header class="header"><button class="back-btn" id="offline-feature-1-back-btn">‹ 返回</button><h1 class="title">自动回复</h1></header><div class="content" id="auto-reply-main-content"></div></div>
+    <div class="app-screen hidden" id="offline-auto-reply-editor-screen"><header class="header"><button class="back-btn" id="auto-reply-editor-back-btn">‹ 返回</button><h1 class="title">自动回复库</h1></header><div class="content" id="auto-reply-editor-content"></div></div>
+    <div class="app-screen hidden" id="offline-feature-2-screen"><header class="header"><button class="back-btn" id="offline-feature-2-back-btn">‹ 返回</button><h1 class="title">离线语录</h1></header><div class="content" id="quotes-main-content"></div></div>
+    <div class="app-screen hidden" id="offline-quotes-library-screen"><header class="header"><button class="back-btn" id="quotes-library-back-btn">‹ 返回</button><h1 class="title">离线语录库</h1></header><div class="content" id="quotes-library-container"></div></div>
+    <div class="app-screen hidden" id="offline-feature-3-screen"><header class="header"><button class="back-btn" id="offline-feature-3-back-btn">‹ 返回</button><h1 class="title">随机信息</h1></header><div class="content" id="random-info-main-content"></div></div>
+    <div class="app-screen hidden" id="offline-random-info-library-screen"><header class="header"><button class="back-btn" id="random-info-library-back-btn">‹ 返回</button><h1 class="title">随机信息库</h1></header><div class="content" id="random-info-library-container"></div></div>
+    <div class="app-screen hidden" id="offline-feature-4-screen"><header class="header"><button class="back-btn" id="offline-feature-4-back-btn">‹ 返回</button><h1 class="title">笑话合集</h1></header><div class="content" id="jokes-main-content"></div></div>
+    <div class="app-screen hidden" id="offline-jokes-library-screen"><header class="header"><button class="back-btn" id="jokes-library-back-btn">‹ 返回</button><h1 class="title">笑话合集库</h1></header><div class="content" id="jokes-library-container"></div></div>
+    
+    <!-- 离线聊天("IN") -->
+    <div class="app-screen hidden" id="offline-chat-screen"><header class="header"><button class="back-btn" id="offline-chat-back-btn">‹ 功能中心</button><h1 class="title" id="offline-chat-char-name">角色名</h1><div class="header-actions"><label class="toggle-switch"><input type="checkbox" id="offline-save-history-toggle"><span class="toggle-slider"></span></label><button id="offline-chat-settings-btn" class="header-icon-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.44,0.17-0.48,0.41L9.22,5.7c-0.59,0.24-1.13,0.56-1.62,0.94l-2.39-0.96c-0.22-0.08-0.47,0-0.59,0.22 L2.7,9.19C2.6,9.39,2.66,9.66,2.83,9.8l2.03,1.58C4.82,11.66,4.8,11.98,4.8,12.3c0,0.32,0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.38,2.89 c0.04,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.48-0.41l0.38-2.89c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32C21.7,15.17,21.64,14.9,21.46,14.76L19.14,12.94z M12,15.6c-1.74,0-3.15-1.41-3.15-3.15 s1.41-3.15,3.15-3.15s3.15,1.41,3.15,3.15S13.74,15.6,12,15.6z"/></svg></button></div></header><div id="offline-settings-popover" class="hidden"><div class="popover-arrow"></div><div id="offline-settings-popover-content"></div></div><div class="messages-container" id="offline-messages-container"></div><div class="offline-chat-input-container" id="offline-chat-input-container"><div class="offline-chat-options" id="offline-chat-options"><div class="option-item" data-option="auto-reply"><img src="https://img.icons8.com/ios-filled/50/3a5f82/message-robot.png" alt="自动回复"/><span>自动回复</span></div><div class="option-item" data-option="quotes"><img src="https://img.icons8.com/ios-filled/50/3a5f82/quote-left.png" alt="离线语录"/><span>离线语录</span></div><div class="option-item" data-option="random-info"><img src="https://img.icons8.com/ios-filled/50/3a5f82/dice.png" alt="随机信息"/><span>随机信息</span></div><div class="option-item" data-option="jokes"><img src="https://img.icons8.com/ios-filled/50/3a5f82/lol.png" alt="笑话合集"/><span>笑话合集</span></div></div><div class="chat-input-area"><button id="offline-chat-plus-btn">＋</button><input type="text" id="offline-chat-message-input" placeholder="离线模式..."><button id="offline-send-message-btn">➤</button></div></div></div>
+    
+    <!-- Reminder App --><div class="app-screen hidden" id="reminder-app-list-screen"><header class="header"><button class="back-btn" id="reminder-list-back-btn">‹ 返回</button><h1 class="title">Reminder</h1><button class="action-btn" id="add-new-reminder-item-btn">+</button></header><div class="reminder-list-actions"><button class="btn btn-save" id="add-new-reminder-category-btn">新建分类</button></div><div id="reminder-list-container"></div></div><div class="app-screen hidden" id="reminder-item-editor-screen"><header class="header"><button class="back-btn" id="reminder-editor-back-btn">‹ 返回</button><h1 class="title" id="reminder-editor-title">新建条目</h1></header><div class="content"><form id="reminder-editor-form"></form></div></div>
+
+    <!-- 通用操作表 -->
+    <div class="actionsheet-overlay hidden" id="character-options-overlay"></div>
+    <div class="actionsheet-container" id="character-options-actionsheet">
+        <div class="actionsheet-options">
+            <button class="actionsheet-option" id="goto-char-settings-btn">角色设置</button>
+            <button class="actionsheet-option" id="goto-user-settings-btn">我的设置</button>
+            <button class="actionsheet-option" id="goto-chat-settings-btn">聊天设置</button>
+        </div>
+        <button class="actionsheet-cancel" id="character-options-cancel-btn">取消</button>
+    </div>
+    <!-- 【功能新增】“创建新聊天”操作表 -->
+    <div class="actionsheet-overlay hidden" id="new-chat-overlay"></div>
+    <div class="actionsheet-container" id="new-chat-actionsheet">
+        <div class="actionsheet-options">
+            <button class="actionsheet-option" id="create-new-char-btn">新建角色</button>
+            <button class="actionsheet-option" id="create-new-group-btn">新建群聊</button>
+        </div>
+        <button class="actionsheet-cancel" id="new-chat-cancel-btn">取消</button>
+    </div>
+
+    <!-- 消息上下文菜单 -->
+    <div id="message-context-menu-overlay" class="hidden"></div>
+    <div id="message-context-menu" class="hidden"></div>
+    
+    <!-- 统一功能弹窗 -->
+    <div class="prompt-modal-overlay hidden" id="prompt-modal-overlay"></div>
+    <div class="prompt-modal hidden" id="prompt-modal">
+        <div class="modal-header"><h2 class="modal-title">Title</h2></div>
+        <form onsubmit="return false;"></form>
+        <div class="modal-actions">
+            <button id="prompt-cancel-btn">取消</button>
+            <button id="prompt-confirm-btn">确认</button>
+        </div>
+    </div>
+
+    <!-- JS 文件引入 -->
+    <script src="js/config.js"></script><script src="js/ui-core.js"></script><script src="js/ui-chat.js"></script><script src="js/ui-settings.js"></script><script src="js/main-screen.js"></script><script src="js/api-settings.js"></script><script src="js/message-actions.js"></script> 
+    <script src="js/toolbox-actions.js"></script>
+    <script src="js/chat-app.js"></script><script src="js/io.js"></script> <script src="js/offline-app-core.js"></script><script src="js/offline-app-autoreply.js"></script><script src="js/offline-app-randominfo.js"></script><script src="js/offline-app-jokes.js"></script><script src="js/offline-app-quotes.js"></script><script src="js/offline-app.js"></script><script src="js/offline-beautification.js"></script><script src="js/reminder-app.js"></script><script src="js/beautification.js"></script><script src="js/main.js"></script>
+</body>
+</html>

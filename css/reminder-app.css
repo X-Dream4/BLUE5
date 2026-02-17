@@ -1,0 +1,166 @@
+/* 文件: css/reminder-app.css (已美化和修正) */
+
+/* 列表顶部的操作按钮区域 */
+.reminder-list-actions {
+    padding: 0 15px 15px;
+    display: flex;
+    gap: 10px;
+    background: var(--light-blue-bg);
+}
+
+.reminder-list-actions .btn {
+    margin-top: 0;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 12px;
+}
+
+/* 列表主滚动容器 */
+#reminder-list-container {
+    padding: 15px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* 每个分类的独立区域 */
+.reminder-category-section {
+    margin-bottom: 25px; /* 分类之间的间距 */
+}
+
+/* 分类标题 */
+.reminder-category-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px; /* 标题和下方卡片网格的间距 */
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(58, 95, 130, 0.2);
+}
+
+.reminder-category-title h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--light-blue-text);
+}
+
+.delete-category-btn {
+    background: transparent;
+    border: none;
+    color: var(--danger-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 5px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+.delete-category-btn:hover {
+    opacity: 1;
+}
+
+/* 【核心修改】项目卡片网格布局 */
+.reminder-items-grid {
+    display: grid;
+    /* 固定为两列，间距12px */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* 【核心修改】项目卡片样式 */
+.reminder-item-card {
+    background: var(--capsule-bg);
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 90px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.reminder-item-card:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.item-name {
+    font-weight: 500;
+    font-size: 0.95rem;
+    word-break: break-word; /* 适配长名称 */
+    margin-bottom: 10px;
+}
+
+.item-type-badge {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 7px;
+    color: white;
+    text-transform: capitalize;
+}
+
+/* 为不同类型设置不同颜色 */
+.item-type-badge.type-worldview {
+    background-color: #89b0d6; /* 蓝色 */
+}
+.item-type-badge.type-prompt {
+    background-color: #60c5a0; /* 绿色 */
+}
+.item-type-badge.type-chat_hint {
+    background-color: #f08ab1; /* 粉色 */
+}
+
+/* 分类为空或列表为空时的提示文本样式 */
+.no-items-in-category,
+.empty-list-info {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    padding: 20px 10px;
+    text-align: center;
+    grid-column: 1 / -1; /* 确保提示文本占满整行 */
+}
+
+/* --- 编辑器页面样式 (保持原样并补充) --- */
+#reminder-editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#reminder-editor-form .form-group textarea {
+    min-height: 150px;
+}
+
+#reminder-editor-actions {
+    margin-top: 10px;
+}
+
+/* 【新增】为编辑器中的类型选择器按钮添加样式 */
+.type-selector {
+    display: flex;
+    gap: 10px;
+    background-color: var(--capsule-bg);
+    padding: 5px;
+    border-radius: 12px;
+}
+.type-selector .type-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--light-blue-text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.type-selector .type-btn.active {
+    background-color: #fff;
+    color: var(--light-blue-text);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+

@@ -1,0 +1,493 @@
+/* 文件: css/special-messages.css */
+/* 描述: 包含所有特殊消息类型和相关UI的样式。 */
+
+/* --- 通用弹窗样式 (在 chat.css 中定义基础结构) --- */
+.prompt-modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 1010;
+    opacity: 0;
+    transition: opacity .2s ease-out;
+    pointer-events: none;
+}
+.prompt-modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.prompt-modal {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 90%;
+    max-width: 400px;
+    background: var(--light-blue-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 1011;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity .2s ease-out, transform .2s ease-out;
+    pointer-events: none;
+}
+.prompt-modal.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+.prompt-modal .modal-header {
+    padding: 20px 20px 15px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.prompt-modal .modal-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+}
+.prompt-modal form {
+    padding: 20px;
+    overflow-y: auto;
+    max-height: 60vh;
+}
+.prompt-modal .modal-actions {
+    display: flex;
+    border-top: 1px solid rgba(0,0,0,0.08);
+}
+.prompt-modal .modal-actions button {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+#prompt-cancel-btn {
+    color: var(--danger-color);
+    border-right: 1px solid rgba(0,0,0,0.08);
+}
+#prompt-confirm-btn {
+    color: var(--success-color);
+    font-weight: 600;
+}
+.order-payer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+.order-payer-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255,255,255,0.4);
+    padding: 12px;
+    border-radius: 12px;
+}
+/* --- 表情包面板 --- */
+#sticker-panel {
+    background: var(--input-bg, rgba(186, 215, 242, 0.9));
+    backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(0,0,0,0.05);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform .3s ease-out, opacity .3s ease-out;
+    pointer-events: none;
+}
+#sticker-panel.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+.sticker-panel-header {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    flex-shrink: 0;
+    gap: 10px;
+}
+#sticker-search-input {
+    flex-grow: 1;
+    padding: 8px 15px;
+    border-radius: 15px;
+    border: none;
+    font-size: 0.9rem;
+}
+.sticker-add-btn {
+    background: rgba(255,255,255,0.5);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--light-blue-text);
+    cursor: pointer;
+}
+#sticker-grid {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+.sticker-item {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 5px;
+}
+.sticker-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform .2s;
+}
+.sticker-item:hover img {
+    transform: scale(1.1);
+}
+.sticker-empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    opacity: 0.7;
+    padding-top: 30px;
+}
+
+/* --- 特殊消息: 表情包 --- */
+.bubble.sticker-bubble {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    max-width: 120px;
+    max-height: 120px;
+}
+.sticker-bubble img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* --- 特殊消息: 语音 --- */
+.bubble.voice-bubble {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    min-width: 80px;
+}
+.voice-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+.message.user .voice-icon {
+    transform: scaleX(-1);
+}
+.voice-duration {
+    font-weight: 500;
+}
+.message .voice-text {
+    font-size: 0.8em;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 8px;
+    margin-top: 8px;
+    color: var(--light-blue-text);
+}
+
+/* --- 特殊消息: 转账 --- */
+.bubble.transfer-bubble {
+    background-color: #FA9D3B;
+    color: white;
+    padding: 0;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.transfer-content {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 12px;
+}
+.transfer-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+.transfer-details {
+    overflow: hidden;
+}
+.transfer-amount {
+    font-size: 1.1em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.transfer-remark, .transfer-remark-amount {
+    font-size: 0.8em;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.transfer-footer {
+    font-size: 0.75em;
+    padding: 5px 15px;
+    background: white;
+    color: #a0a0a0;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+.transfer-bubble.accepted {
+    background-color: #f0f0f0;
+    color: #888;
+    cursor: default;
+}
+.transfer-bubble.accepted .transfer-icon {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+/* --- 特殊消息: 假图片 --- */
+.bubble.image-bubble {
+    padding: 0;
+    background-color: #d0d0d0;
+    width: 180px;
+    height: 180px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+.image-bubble::before {
+    content: '📷';
+    font-size: 4rem;
+    opacity: 0.5;
+}
+
+/* --- 特殊消息: 礼物 --- */
+.bubble.gift-bubble {
+    padding: 15px 20px;
+    background-color: #FF7474;
+    color: white;
+    border-radius: 12px;
+    width: 230px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+.gift-icon {
+    font-size: 2.5rem;
+}
+.gift-details .gift-name {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+.gift-details .gift-status {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+/* 【新增】已接收礼物的样式 */
+.bubble.gift-bubble.accepted {
+    background-color: #f0f0f0;
+    color: #888;
+    cursor: default;
+}
+.bubble.gift-bubble.accepted .gift-icon {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+
+/* --- 特殊消息: 名片 --- */
+.bubble.card-bubble {
+    padding: 15px;
+    background: #fff;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+.card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.card-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.card-info {
+    overflow: hidden;
+}
+.card-name {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #333;
+}
+.card-footer {
+    font-size: 0.8em;
+    color: #aaa;
+    padding-top: 8px;
+}
+
+/* --- 特殊消息: 链接 --- */
+.bubble.link-bubble {
+    padding: 0;
+    background: #fff;
+    width: 250px;
+    border-radius: 10px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+.link-image {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    background-color: #f0f0f0;
+    background-size: cover;
+    background-position: center;
+}
+.link-details {
+    padding: 10px 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.link-title {
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.link-description {
+    font-size: 0.9em;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* --- 特殊消息: 过往/前情提要 --- */
+.context-message {
+    font-size: 0.8rem;
+    color: var(--light-blue-text);
+    opacity: 0.7;
+    padding: 8px 15px;
+    margin: 5px auto 15px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 15px;
+    max-width: 80%;
+    text-align: center;
+}
+.context-message strong {
+    font-weight: 600;
+}
+
+/* --- 特殊消息: 位置 --- */
+.bubble.location-bubble {
+    padding: 12px 15px;
+    width: 250px;
+    border-radius: 10px;
+}
+.location-name {
+    font-size: 1.05em;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+.location-icon {
+    font-size: 0.9em;
+    color: #888;
+}
+
+/* --- 特殊消息: 外卖订单 --- */
+.bubble.order-bubble {
+    background-color: #fff;
+    width: 250px;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.order-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #333;
+}
+.order-price {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #FA9D3B;
+}
+.order-item-list {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 15px;
+}
+.order-actions {
+    display: flex;
+    gap: 10px;
+}
+.order-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid;
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+}
+.order-btn.pay {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: white;
+}
+.order-btn.cancel {
+    border-color: #ccc;
+    color: #888;
+}
+.order-status {
+    text-align: center;
+    font-weight: 500;
+    color: #888;
+}
+.order-status.pending {
+    color: #e85858;
+}
+.order-status.paid {
+    color: var(--success-color);
+}
